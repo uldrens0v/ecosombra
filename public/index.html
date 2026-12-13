@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explora las sombras de Madrid según la fecha y la hora. Encuentra fuentes, parques y refugios, planifica rutas y comparte avisos vecinales."><title>EcoSombra · Madrid</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<button class="brand" onclick="showPage(0)"><svg viewBox="0 0 46 40" width="44" aria-hidden="true"><circle cx="27" cy="14" r="13" fill="#fe6028"/><path fill="currentColor" d="M2 25a18 18 0 0 1 36 0ZM2 28h36v4H2zm0 7h24v3H2z"/></svg>EcoSombra</button>
+<nav id="nav"></nav>
+<button class="points" onclick="showPage(2)"><i data-icon="star"></i><b id="score"></b> pts</button>
+<button class="avatar" aria-label="Mi perfil" onclick="profile()"><i data-icon="user"></i></button>
+</header>
+<main>
+<section id="map" aria-label="Mapa de Madrid">
+<div id="plane"><canvas id="shade" width="2400" height="1800"></canvas><svg id="line" viewBox="0 0 2400 1800"></svg></div>
+<div id="markers"></div>
+<div id="filters"></div>
+<button id="compass" aria-label="Cómo se calcula la sombra" onclick="explainSun()"></button><div id="ruler" aria-hidden="true"></div><div id="tools"><button aria-label="Mi ubicación" onclick="locate()"><i data-icon="locate-fixed"></i></button><div><button aria-label="Acercar" onclick="zoom(1.25)">+</button><button aria-label="Alejar" onclick="zoom(.8)">−</button></div></div>
+<button id="cta" onclick="showPage(1)" class="primary"><i data-icon="route"></i>Crear ruta fresca</button>
+<small class="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · OpenFreeMap</small>
+</section>
+<aside id="panel"></aside>
+</main>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script src="icons.js"></script><script src="streets.js"></script><script src="route.js"></script><script src="missions.js"></script><script src="solar.js"></script><script src="photos.js"></script><script src="reports.js"></script><script src="app.js"></script><script src="gazetteer.js"></script><script src="search.js"></script>
+</html>
