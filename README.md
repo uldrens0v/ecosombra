@@ -1,8 +1,8 @@
 # EcoSombra Madrid
 
-[Abre el mapa de EcoSombra](https://ecosombra-madrid.danimegaguay2.chatgpt.site/) para buscar sombra, agua y lugares frescos en el centro de Madrid. Puedes usarlo sin crear una cuenta.
+[Abre el mapa de EcoSombra](https://ecosombra.sovernstudio.dev/) para buscar sombra, agua y lugares frescos en el centro de Madrid. Puedes usarlo sin crear una cuenta.
 
-El subdominio previsto para GitHub Pages es `ecosombra.sovernstudio.dev`. El mapa y los avisos se sirven desde el sitio original.
+Si tu navegador bloquea el mapa o la ubicación, [abre el sitio original](https://ecosombra-madrid.danimegaguay2.chatgpt.site/) directamente.
 
 ## Cómo funciona
 
