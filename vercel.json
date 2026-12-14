@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/avisos", "destination": "https://ecosombra-madrid.danimegaguay2.chatgpt.site/api/avisos" },
+    { "source": "/api/fotos/:id", "destination": "https://ecosombra-madrid.danimegaguay2.chatgpt.site/api/fotos/:id" }
+  ]
+}

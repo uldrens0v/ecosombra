@@ -1,2 +1,4 @@
 dist/
 worker/index.js
+
+.vercel/
