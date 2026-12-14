@@ -324,3 +324,15 @@ select{appearance:none;padding-right:2rem;background:url("data:image/svg+xml,%3C
 @media(max-width:840px){header{gap:9px;padding-inline:12px}#guideHelp{margin-left:-4px}.guideInner{padding:10px 17px 16px}.guideActions{margin-top:12px}}
 @media(max-width:380px){header{gap:5px;padding-inline:7px}header .brand{font-size:21px}header .brand svg{width:29px}#guideHelp{margin-left:0}.points{font-size:12px}}
 @media(max-height:550px){.guideArt{display:none}.guideProgress{margin:2px 0 8px}#guideTitle{font-size:21px}#guideText{font-size:13px}.guideActions{margin-top:8px}}
+.missionHelp{color:var(--green);font-size:14px;min-height:40px;margin-top:8px}
+.missionHelp:hover,.missionTitle:hover{color:var(--green);text-decoration:underline}
+.cards article{cursor:pointer}
+.missionTitle{font:inherit;letter-spacing:inherit;text-align:left;justify-content:space-between;width:100%;min-height:38px}
+.missionTitle span{width:9px;height:9px;flex:none;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px}
+.missionTitle[aria-expanded=true] span{transform:rotate(225deg)}
+.missionInfo{padding:10px 12px;border-left:3px solid var(--green);font-size:14px;line-height:1.55;background:#e6eee0;margin-bottom:8px}
+.cards .action:not(:disabled){background:var(--green);color:white;padding:0 15px;border-radius:6px;min-height:40px}
+.cards .action:disabled{color:var(--green);cursor:default}
+.guideProgress{gap:3px}
+#guideRing.tap::after{content:"";position:absolute;top:calc(50% - 9px);right:-25px;border:9px solid transparent;border-right:13px solid #ffd75e;filter:drop-shadow(0 1px 2px #172b2899)}
+#guideRing.tap.fromLeft::after{right:auto;left:-25px;transform:rotate(180deg)}

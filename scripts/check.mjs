@@ -33,18 +33,19 @@ const localStorage=storage(),sessionStorage=storage()
 async function guideTest(network,width){
  const nodes=new Map()
  const node=id=>{
-  if(!nodes.has(id))nodes.set(id,{...el,hidden:true,focus(){},contains(){return false},offsetWidth:330,offsetHeight:240,getBoundingClientRect:()=>({width:200,height:45,top:60,left:40,right:240,bottom:105})})
+  if(!nodes.has(id))nodes.set(id,{...el,hidden:true,focus(){},contains(child){return child===this},closest(){return {dataset:{id:'2'}}},offsetWidth:330,offsetHeight:240,getBoundingClientRect:()=>({width:200,height:45,top:60,left:40,right:240,bottom:105})})
   return nodes.get(id)
  }
- let init
+ let init,guard
  const ctx=vm.createContext({...context,localStorage,sessionStorage,crypto,AbortSignal,innerWidth:width,innerHeight:740,
   fetch:async path=>({ok:true,json:async()=>path==='/api/guide'?{network}:{}}),
-  document:{...context.document,getElementById:node,querySelector:node},
+  document:{...context.document,addEventListener(k,f,opts){if(k==="click"&&opts?.capture)guard=f},getElementById:node,querySelector:node},
   window:{addEventListener(k,f){if(k==='load')init=f},removeEventListener(){}}})
  for(const f of files)vm.runInContext(fs.readFileSync('public/'+f,'utf8'),ctx,{filename:f})
  await init()
  const click=action=>node('guideCard').onclick({target:{closest:()=>({dataset:{do:action}})}})
- return {click,visible:!node('guide').hidden,run:s=>vm.runInContext(s,ctx),node}
+ const tap=id=>guard({type:'click',target:node(id),preventDefault(){},stopImmediatePropagation(){}})
+ return {tap,click,visible:!node('guide').hidden,run:s=>vm.runInContext(s,ctx),node}
 }
 let tour=await guideTest('red1',390)
 assert(tour.visible)
@@ -54,8 +55,21 @@ tour=await guideTest('red1',390)
 assert.equal(tour.run('filter'),3)
 tour.click('next');tour.click('next')
 assert.equal(tour.run('page'),1)
-tour.click('next');assert.equal(tour.run('page'),2)
-tour.click('next');assert.equal(tour.run('page'),0)
+tour.click('next')
+tour.tap('#nav button:nth-child(3)');assert.equal(tour.run('page'),2)
+tour.tap('.tabs button:nth-child(2)');assert.equal(tour.run('tab'),1)
+tour.tap('#mission0');assert.match(tour.node('panel').innerHTML,/id="missionTitle0" aria-expanded="true"/)
+tour.tap('#mission0 .action');assert(tour.run('page===0 && filter===3'))
+tour.click('next');assert.equal(tour.run('points()'),0)
+tour.click('back');tour.tap('#list .save:not(.saved)')
+assert(tour.run('data.favorites.includes(2) && points()===50'))
+tour.tap('#nav button:nth-child(3)');tour.tap('.tabs button:nth-child(3)')
+assert(tour.run('page===2 && tab===2'))
+tour.tap('#nav button:first-child');assert.equal(tour.run('page'),0)
+tour.run('showPage(2);ecoGuide.missions()')
+tour.tap('.tabs button:first-child');tour.tap('#mission0')
+tour.click('next');tour.click('next');tour.click('close')
+assert(tour.run('page===2 && data.favorites.includes(2) && points()===50'))
 assert(tour.node('guide').hidden)
 tour=await guideTest('red1',1280)
 assert(!tour.visible)

@@ -8,6 +8,8 @@ Si tu navegador bloquea el mapa o la ubicación, [abre el sitio original](https:
 
 Pulsa **Empezar** para practicar con los controles del mapa o **Saltar** para explorar por tu cuenta. El botón **?** abre la guía en cualquier momento.
 
+En **Misiones**, pulsa **¿Cómo se hace una misión?** para practicar solo esa parte. Toca una tarjeta para leer sus instrucciones. En la guía, «Siguiente» permite avanzar sin guardar una fuente. Si tocas el marcador, se guarda de verdad y la primera vez sumas 50 puntos.
+
 El navegador recuerda las últimas 32 redes en las que has terminado o saltado el recorrido. Cuando el alojamiento facilita la IP, la aplicación calcula una firma con una clave aleatoria de tu navegador. No guarda la IP en su base de datos. Si el alojamiento no facilita la IP, la guía recuerda la visita por navegador. El progreso de una guía en curso dura lo que dure la sesión en esa pestaña.
 
 ## Cómo funciona

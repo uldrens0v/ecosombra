@@ -23,15 +23,33 @@ function achieve(i){
  if(data.done.includes(i))return
  data.done.push(i);persist();notify('Misión completada · +50 pts')
 }
-function challenges(){
+const instructions=[
+ 'Pulsa «Empezar». En la lista de fuentes, toca el marcador que hay a la derecha del nombre. Cuando se rellene, la fuente estará guardada.',
+ 'Pulsa «Empezar», toca un parque y elige «Ver rutas». Selecciona «Más sombra» a una hora con luz solar.',
+ 'Pulsa «Empezar» y toca una biblioteca del mapa o de la lista para abrir su ficha.',
+ 'Pulsa «Empezar», escribe la temperatura de tu sensor en grados y toca «Comprobar GPS y registrar».',
+ 'Pulsa «Empezar», elige lo que has visto y toca «Comprobar GPS y registrar».',
+ 'Pulsa «Empezar», elige una foto sin personas ni matrículas y toca «Comprobar GPS y registrar».'
+]
+function expandTask(i){
+ const btn=$('missionTitle'+i),detail=$('missionInfo'+i)
+ detail.hidden=!detail.hidden
+ btn.setAttribute('aria-expanded',String(!detail.hidden))
+ if(!detail.hidden)detail.scrollIntoView({block:'nearest'})
+}
+function challenges(expanded=-1){
  panel.innerHTML=`<div class="page">
  <div class="missionTop"><div><h1>Misiones</h1><p>Guardián del Clima · Nivel ${1+Math.floor(points()/100)}</p></div>
  <div class="meter"><div class="row between"><b>${data.done.length} de 6 completadas</b><b>${points()} pts</b></div><div class="segments">${tasks.map((_,i)=>'<span class="'+(i<data.done.length?'fill':'')+'"></span>').join('')}</div></div></div>
+ <button class="missionHelp" onclick="ecoGuide.missions()">${icon('target')} ¿Cómo se hace una misión?</button>
  <div class="tabs">${['Todas','Pendientes','Completadas'].map((s,i)=>`<button aria-pressed="${tab===i}" onclick="tab=${i};challenges()">${s}</button>`).join('')}</div>
  <div class="cards">${tasks.map(([ic,title,body],i)=>{
  const done=data.done.includes(i)
  if(tab===1&&done||tab===2&&!done)return ''
- return `<article>${scene(i)}<div class="inside"><h2>${title}</h2><p>${body}</p><div class="row"><button class="action" onclick="begin(${i})" ${done?'disabled':''}>${done?'Completada'+icon('check'):'Empezar'}</button><span class="reward">${i<3?'':'GPS · '}50 pts</span></div></div></article>`
+ return `<article id="mission${i}" onclick="if(!event.target.closest('button'))expandTask(${i})">${scene(i)}<div class="inside">
+ <h2><button class="missionTitle" id="missionTitle${i}" aria-expanded="${expanded===i}" aria-controls="missionInfo${i}" onclick="expandTask(${i})">${title}<span aria-hidden="true"></span></button></h2>
+ <p>${body}</p><div id="missionInfo${i}" class="missionInfo" ${expanded===i?'':'hidden'}>${done?'Ya has conseguido los 50 puntos de esta misión. ':''}${instructions[i]}</div>
+ <div class="row"><button class="action" onclick="begin(${i})" ${done?'disabled':''}>${done?'Completada'+icon('check'):'Empezar'}</button><span class="reward">${i<3?'':'GPS · '}50 pts</span></div></div></article>`
  }).join('')||'<p>'+(tab===2?'Todavía no has completado ninguna misión.':'¡Has completado las seis misiones!')+'</p>'}</div>
  <p class="footnote">Las actividades de barrio se registran en este dispositivo. Las fotos y las incidencias no se envían a terceros.</p></div>`
 }
