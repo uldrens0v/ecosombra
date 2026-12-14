@@ -17,6 +17,17 @@ if(process.argv.includes('--test')){
  const fs=await import('node:fs')
  const assert=(await import('node:assert/strict')).default
  const send=(path,body)=>worker.fetch(new Request('https://localhost'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{}),env)
+ const guide=async(ip,salt='a'.repeat(64))=>{
+  const r=await worker.fetch(new Request('https://localhost/api/guide',{method:'POST',headers:{'X-Guide-Key':salt,...ip?{'CF-Connecting-IP':ip}:{}}}),env)
+  assert.equal(r.headers.get('cache-control'),'no-store')
+  return (await r.json()).network
+ }
+ const network=await guide('192.0.2.1')
+ assert.match(network,/^[a-f0-9]{32}$/)
+ assert.equal(network,await guide('192.0.2.1'))
+ assert.notEqual(network,await guide('192.0.2.2'))
+ assert.notEqual(network,await guide('192.0.2.1','b'.repeat(64)))
+ assert.equal(await guide(null),null)
  const jpeg=fs.readFileSync('/tmp/eco-test.jpg')
  const photo='data:image/jpeg;base64,'+jpeg.toString('base64')
  const draft={key:'p1',body:'Prueba',status:9,photos:[photo,photo]}

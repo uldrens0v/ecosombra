@@ -6,6 +6,7 @@
 <nav id="nav"></nav>
 <button class="points" onclick="showPage(2)"><i data-icon="star"></i><b id="score"></b> pts</button>
 <button class="avatar" aria-label="Mi perfil" onclick="profile()"><i data-icon="user"></i></button>
+<button id="guideHelp" aria-label="Cómo usar EcoSombra" title="Cómo usar EcoSombra" onclick="ecoGuide.open()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.2"/></svg></button>
 </header>
 <main>
 <section id="map" aria-label="Mapa de Madrid">
@@ -20,4 +21,9 @@
 </main>
 <dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script src="icons.js"></script><script src="streets.js"></script><script src="route.js"></script><script src="missions.js"></script><script src="solar.js"></script><script src="photos.js"></script><script src="reports.js"></script><script src="app.js"></script><script src="gazetteer.js"></script><script src="search.js"></script>
+<div id="guide" hidden>
+ <div id="guideRing" aria-hidden="true"></div>
+ <section id="guideCard" role="dialog" aria-labelledby="guideTitle" aria-describedby="guideText"></section>
+</div>
+<script src="guide.js"></script>
 </html>

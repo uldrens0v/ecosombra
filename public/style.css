@@ -292,3 +292,35 @@ select{appearance:none;padding-right:2rem;background:url("data:image/svg+xml,%3C
 .viewer img{width:100%;object-fit:contain;max-height:70dvh}
 .viewer button{width:100%;padding:12px}
 .history{max-height:245px}
+
+/* Guía de bienvenida */
+#guideHelp{width:32px;height:36px;flex:none;margin-left:-12px;border-radius:20px}
+#guideHelp:hover{color:var(--green);background:#e2edde}
+#guide:not([hidden]){position:fixed;inset:0;z-index:20;pointer-events:none}
+#guide.welcome{background:#102821a6}
+#guideRing{position:absolute;border-radius:10px;box-shadow:0 0 0 3px #ffd75e,0 0 0 300vmax #14251dc2}
+#guide.practice #guideRing{box-shadow:0 0 0 3px #ff7934,0 0 0 300vmax #14251d40}
+#guideCard{position:absolute;pointer-events:auto;background:var(--paper);width:min(352px,calc(100vw - 24px));border-radius:14px;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #0e241c55,0 0 0 1px #192e2533}
+.welcome #guideCard{width:min(412px,calc(100vw - 24px))}
+.guideArt{background:#ffe4ae url(city.svg) bottom center/cover no-repeat;height:clamp(90px,18dvh,172px)}
+.guideInner{padding:14px 21px 20px}
+.guideLabel,.guideSkip,.guideActions{display:flex;align-items:center;font-size:13px;font-weight:720}
+.guideLabel{gap:7px;color:var(--green)}
+.guideSkip{color:var(--soft);gap:4px;min-height:34px}
+.guideSkip svg{width:15px}
+.guideProgress{display:flex;gap:4px;margin:6px 0 15px}
+.guideProgress i{height:4px;border-radius:2px;flex:1;background:#dedfd4}
+.guideProgress i.passed{background:var(--orange)}
+#guideTitle{outline:none;font-size:26px;margin:6px 0 9px}
+.welcome #guideTitle{font-size:32px}
+#guideText{font-size:14px;line-height:1.55;color:#35443e}
+#guideHint:not(:empty){font-size:13px;color:var(--green);margin-top:8px;font-weight:700}
+.guideActions{justify-content:space-between;margin-top:16px;gap:10px}
+.guideActions button{min-height:42px;border-radius:7px;padding:0 12px}
+.guideActions button:last-child{background:var(--green);color:white;padding:0 19px;font-size:14px}
+.guideActions button:last-child:hover{background:#104935}
+.welcome .guideActions button{width:100%}
+@media(min-width:841px) and (max-width:980px){header{gap:14px}nav{gap:12px}nav button{gap:5px}}
+@media(max-width:840px){header{gap:9px;padding-inline:12px}#guideHelp{margin-left:-4px}.guideInner{padding:10px 17px 16px}.guideActions{margin-top:12px}}
+@media(max-width:380px){header{gap:5px;padding-inline:7px}header .brand{font-size:21px}header .brand svg{width:29px}#guideHelp{margin-left:0}.points{font-size:12px}}
+@media(max-height:550px){.guideArt{display:none}.guideProgress{margin:2px 0 8px}#guideTitle{font-size:21px}#guideText{font-size:13px}.guideActions{margin-top:8px}}

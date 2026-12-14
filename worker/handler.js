@@ -77,9 +77,23 @@ async function imageResponse(path,env){
  if(!obj)return respond({},404)
  return new Response(obj.body,{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=60'}})
 }
+// Cada navegador aporta una clave aleatoria. No persistimos la IP ni el resultado.
+async function guideNetwork(req){
+ if(req.method!=='POST')return respond({},405)
+ const ip=req.headers.get('CF-Connecting-IP')
+ if(!ip)return respond({network:null})
+ const salt=req.headers.get('X-Guide-Key')
+ if(!/^[a-f0-9]{64}$/.test(salt||''))return respond({},400)
+ const encoder=new TextEncoder()
+ const key=await crypto.subtle.importKey('raw',encoder.encode(salt),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+ const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(ip)))
+ const network=Array.from(bytes.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('')
+ return respond({network})
+}
 export default {
  async fetch(req,env){
   const path=new URL(req.url).pathname
+  if(path==='/api/guide')return guideNetwork(req)
   if(path==='/api/avisos')return notes(req,env.DB,env.BUCKET)
   if(path.startsWith("/api/fotos/"))return imageResponse(path,env)
   const file=assets[path==='/'?'/index.html':path]

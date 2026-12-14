@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const files=[...fs.readFileSync('public/index.html','utf8').matchAll(/script src="(.*?)"/g)].map(m=>m[1])
 const el={dataset:{},addEventListener(){},style:{},classList:{toggle(){}},querySelector(){return el},getBoundingClientRect(){return {width:0}},children:[],insertAdjacentHTML(){},clientWidth:1024,clientHeight:800}
-const context=vm.createContext({document:{getElementById(){return el},addEventListener(){},querySelectorAll(){return []},createElement(){return {set textContent(t){this.innerHTML=t}}}},fetch:async()=>({ok:false}),window:{},setInterval(){},Image:class{},innerWidth:1350,setTimeout(){},clearTimeout(){},console,assert})
+const context=vm.createContext({document:{getElementById(){return el},addEventListener(){},querySelectorAll(){return []},createElement(){return {set textContent(t){this.innerHTML=t}}}},fetch:async()=>({ok:false}),window:{addEventListener(){}},setInterval(){},Image:class{},innerWidth:1350,setTimeout(){},clearTimeout(){},console,assert})
 for(const f of files)vm.runInContext(fs.readFileSync('public/'+f,'utf8'),context,{filename:f})
 vm.runInContext(`
 for(const term of ['gran via','museo del prado','plaza mayor','retiro','calle de alcala','Calle de Atocha','puerta de alcala','plaza de espana','teatro real','callao']){
@@ -26,3 +26,44 @@ assert.equal(routeTo.name,'Museo del Prado')
 assert.equal(suggestions('xxyynonexistent').length,0)
 for(const type of [0,1,2,3])assert.equal((examplePair(type,0).match(/class="sample"/g)||[]).length,2)
 `,context)
+
+// Simular el ciclo de una visita, incluyendo recarga y cambio de red.
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}}
+const localStorage=storage(),sessionStorage=storage()
+async function guideTest(network,width){
+ const nodes=new Map()
+ const node=id=>{
+  if(!nodes.has(id))nodes.set(id,{...el,hidden:true,focus(){},contains(){return false},offsetWidth:330,offsetHeight:240,getBoundingClientRect:()=>({width:200,height:45,top:60,left:40,right:240,bottom:105})})
+  return nodes.get(id)
+ }
+ let init
+ const ctx=vm.createContext({...context,localStorage,sessionStorage,crypto,AbortSignal,innerWidth:width,innerHeight:740,
+  fetch:async path=>({ok:true,json:async()=>path==='/api/guide'?{network}:{}}),
+  document:{...context.document,getElementById:node,querySelector:node},
+  window:{addEventListener(k,f){if(k==='load')init=f},removeEventListener(){}}})
+ for(const f of files)vm.runInContext(fs.readFileSync('public/'+f,'utf8'),ctx,{filename:f})
+ await init()
+ const click=action=>node('guideCard').onclick({target:{closest:()=>({dataset:{do:action}})}})
+ return {click,visible:!node('guide').hidden,run:s=>vm.runInContext(s,ctx),node}
+}
+let tour=await guideTest('red1',390)
+assert(tour.visible)
+tour.click('next');tour.click('next')
+assert.equal(tour.run('filter'),3)
+tour=await guideTest('red1',390)
+assert.equal(tour.run('filter'),3)
+tour.click('next');tour.click('next')
+assert.equal(tour.run('page'),1)
+tour.click('next');assert.equal(tour.run('page'),2)
+tour.click('next');assert.equal(tour.run('page'),0)
+assert(tour.node('guide').hidden)
+tour=await guideTest('red1',1280)
+assert(!tour.visible)
+tour.run('showPage(1,3); updateSun(17); ecoGuide.open()')
+for(let i=0;i<4;i++)tour.click('next')
+tour.click('back');tour.click('close')
+assert(tour.run('page===1 && routeTo.id===3 && hour===17'))
+tour=await guideTest('red2',1280)
+assert(tour.visible);tour.click('close')
+assert(!(await guideTest('red2',1280)).visible)
+console.log('OK · bienvenida, reanudación, pasos, restauración, cambio de IP y omisión')
